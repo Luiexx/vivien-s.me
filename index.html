@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivien · Hallo! 🐸</title>
+  <meta name="description" content="Vivien's kleine gemütliche Ecke im Internet." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Theme sofort setzen, damit nichts aufblitzt
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- Obere Leiste -->
+  <header class="topbar">
+    <a href="#top" class="logo"><span class="sticker">🐸</span> <span>vivien</span></a>
+    <nav class="nav">
+      <a href="#steckbrief" data-i18n="nav.about">Steckbrief</a>
+      <a href="#museum" data-i18n="nav.museum">Museum</a>
+      <a href="#top5" data-i18n="nav.top5">Top 5</a>
+      <a href="#gaestebuch" data-i18n="nav.guestbook">Gästebuch</a>
+    </nav>
+    <div class="controls">
+      <button class="pill-btn" id="langToggle" aria-label="Sprache wechseln">EN</button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Hell/Dunkel umschalten">
+        <span class="knob"><span class="sun">☀️</span><span class="moon">🌙</span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <p class="hello"><span class="sticker wave">👋</span> <span data-i18n="hero.hi">Hallo, schön dass du da bist!</span></p>
+      <h1><span data-i18n="hero.title1">Willkommen in</span> <span class="grad">Viviens</span> <span data-i18n="hero.title2">kleiner Ecke</span></h1>
+      <p class="sub" data-i18n="hero.sub">Mach's dir gemütlich, schau dich um und vergiss nicht, ins Gästebuch zu schreiben.</p>
+    </section>
+
+    <!-- 1. Steckbrief -->
+    <section id="steckbrief" class="section">
+      <h2 class="section-title"><span class="sticker">📌</span> <span data-i18n="about.title">Mein Steckbrief</span></h2>
+      <article class="steckbrief">
+        <span class="tape tape-l"></span><span class="tape tape-r"></span>
+        <div class="sb-head">
+          <span class="sb-stamp" data-i18n="about.stamp">STECKBRIEF</span>
+        </div>
+        <div class="sb-body">
+          <figure class="polaroid">
+            <div class="photo" id="profilePhoto"><span class="sticker big">🍑</span></div>
+            <figcaption data-i18n="about.caption">das bin ich :)</figcaption>
+          </figure>
+          <dl class="sb-list" id="steckbriefList"></dl>
+        </div>
+        <div class="sb-doodles" aria-hidden="true">
+          <span class="sticker d1">⭐</span><span class="sticker d2">💖</span><span class="sticker d3">🌸</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. Museum -->
+    <section id="museum" class="section">
+      <h2 class="section-title"><span class="sticker">🖼️</span> <span data-i18n="museum.title">Das Museum meiner Hobbies</span></h2>
+      <p class="section-sub" data-i18n="museum.sub">Bitte nicht berühren. Okay, ein bisschen klicken ist erlaubt.</p>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- 3. Top 5 -->
+    <section id="top5" class="section">
+      <h2 class="section-title"><span class="sticker">🏆</span> <span data-i18n="top5.title">Meine Top 5</span></h2>
+      <div class="tabs" role="tablist" id="top5Tabs"></div>
+      <ol class="toplist" id="top5List"></ol>
+    </section>
+
+    <!-- 4. Gästebuch -->
+    <section id="gaestebuch" class="section">
+      <h2 class="section-title"><span class="sticker">📖</span> <span data-i18n="gb.title">Gästebuch</span></h2>
+      <p class="section-sub" data-i18n="gb.sub">Hinterlass mir einen kleinen Gruß!</p>
+      <div class="gb-wrap">
+        <form class="gb-form card" id="gbForm" autocomplete="off">
+          <label>
+            <span data-i18n="gb.name">Dein Name</span>
+            <input name="name" maxlength="40" required data-i18n-ph="gb.namePh" placeholder="z. B. Froschfreund*in" />
+          </label>
+          <label>
+            <span data-i18n="gb.msg">Deine Nachricht</span>
+            <textarea name="message" maxlength="400" rows="4" required data-i18n-ph="gb.msgPh" placeholder="Schreib was Nettes…"></textarea>
+          </label>
+          <div class="sticker-pick">
+            <span data-i18n="gb.pick">Such dir einen Sticker aus:</span>
+            <div class="sticker-options" id="stickerOptions"></div>
+          </div>
+          <button type="submit" class="btn" data-i18n="gb.send">Eintragen ✨</button>
+          <p class="gb-note" id="gbNote"></p>
+        </form>
+        <div class="gb-entries" id="gbEntries"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span data-i18n="footer.made">Gemacht mit</span> <span class="sticker sm">💜</span> <span data-i18n="footer.and">und viel</span> <span class="sticker sm">🍑</span> · © <span id="year"></span> Vivien</p>
+  </footer>
+
+  <!-- Frosch-Maskottchen -->
+  <button class="frog" id="frog" aria-label="Frosch anklicken">
+    <span class="frog-bubble" id="frogBubble">Quak!</span>
+    <svg viewBox="0 0 120 100" width="86" height="72" aria-hidden="true">
+      <ellipse cx="60" cy="94" rx="36" ry="5" class="frog-shadow" />
+      <ellipse cx="60" cy="62" rx="44" ry="32" class="frog-body" />
+      <circle cx="36" cy="30" r="16" class="frog-body" />
+      <circle cx="84" cy="30" r="16" class="frog-body" />
+      <circle cx="36" cy="30" r="10" fill="#fff" />
+      <circle cx="84" cy="30" r="10" fill="#fff" />
+      <g class="frog-pupils">
+        <circle cx="38" cy="31" r="5.5" fill="#3d3557" />
+        <circle cx="82" cy="31" r="5.5" fill="#3d3557" />
+        <circle cx="40" cy="29" r="1.8" fill="#fff" />
+        <circle cx="84" cy="29" r="1.8" fill="#fff" />
+      </g>
+      <ellipse cx="30" cy="62" rx="8" ry="5" fill="#ffb3d1" opacity=".85" />
+      <ellipse cx="90" cy="62" rx="8" ry="5" fill="#ffb3d1" opacity=".85" />
+      <path class="frog-smile" d="M44 60 Q60 74 76 60" fill="none" stroke="#3d3557" stroke-width="3.5" stroke-linecap="round" />
+      <path class="frog-grin" d="M42 58 Q60 84 78 58 Z" fill="#ff8fa8" stroke="#3d3557" stroke-width="3" stroke-linejoin="round" />
+      <ellipse cx="60" cy="80" rx="20" ry="9" class="frog-belly" />
+    </svg>
+  </button>
+
+  <!-- Cookie-Gag -->
+  <div class="cookie" id="cookie" role="dialog" aria-live="polite">
+    <span class="sticker">🍪</span>
+    <p data-i18n="cookie.text">Diese Seite verwendet <b>keine</b> Cookies.</p>
+    <div class="cookie-btns">
+      <button class="btn small ghost" id="cookieOk" data-i18n="cookie.ok">Ok</button>
+      <button class="btn small" id="cookieYes" data-i18n="cookie.yes">COOKIES!</button>
+    </div>
+  </div>
+
+  <!-- Lightbox fürs Museum -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner card">
+      <button class="lb-close" id="lbClose" aria-label="Schließen">✕</button>
+      <div class="lb-art" id="lbArt"></div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
